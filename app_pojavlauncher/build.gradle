@@ -50,7 +50,7 @@ def getVersionName = {
         def branchName = currentBranch.getName()
         def commitAbbreviation = latestCommit.abbreviatedId
 
-        return "pojav-legacy-${dateToday}-${commitAbbreviation}-${branchName}-${buildLabel}-${semVer}"
+        return "azeri-legacy-${dateToday}-${commitAbbreviation}-${branchName}-${buildLabel}-${semVer}"
     }
 }
 
@@ -73,7 +73,7 @@ configurations {
 }
 
 android {
-    namespace 'net.kdt.pojavlaunch'
+    namespace 'net.kdt.azerilaunch'
 
     compileSdk = 36
 
@@ -90,32 +90,32 @@ android {
         }
         customRelease {
             storeFile file("pojav_release.jks")
-            storePassword System.getenv("POJAV_KEYSTORE_PASSWORD")
+            storePassword System.getenv("AZERİ_KEYSTORE_PASSWORD")
             keyAlias "android_github_release"
-            keyPassword System.getenv("POJAV_KEYSTORE_PASSWORD")
+            keyPassword System.getenv("AZERİ_KEYSTORE_PASSWORD")
         }
         googlePlayBuild {
-            storeFile file("pojav_gplay.jks")
-            storePassword System.getenv("POJAV_GPLAY_KEYSTORE_PASSWORD")
+            storeFile file("azeri_gplay.jks")
+            storePassword System.getenv("AZERİ_GPLAY_KEYSTORE_PASSWORD")
             keyAlias "key0"
-            keyPassword System.getenv("POJAV_GPLAY_KEYSTORE_PASSWORD")
+            keyPassword System.getenv("AZERİ_GPLAY_KEYSTORE_PASSWORD")
         }
         upload {
-            storeFile file("pojav_upload.jks")
+            storeFile file("azeri_upload.jks")
             storePassword System.getenv("UPLOAD_KEYSTORE_PASSWORD")
             keyAlias "upload"
             keyPassword System.getenv("UPLOAD_KEYSTORE_PASSWORD")
         }
         publicBuild {
-            storeFile file("pojav_pub.jks")
-            storePassword System.getenv("POJAVPUB_KEYSTORE_PASSWORD")
+            storeFile file("azeri_pub.jks")
+            storePassword System.getenv("AZERİPUB_KEYSTORE_PASSWORD")
             keyAlias "key0"
-            keyPassword System.getenv("POJAVPUB_KEYSTORE_PASSWORD")
+            keyPassword System.getenv("AZERİPUB_KEYSTORE_PASSWORD")
         }
     }
 
     defaultConfig {
-        applicationId "net.kdt.pojavlaunch"
+        applicationId "net.kdt.azerilaunch"
         minSdkVersion 23
         targetSdkVersion 36
         versionCode getDateSeconds()
@@ -145,10 +145,10 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.customDebug
-            resValue "string", "app_name", "PojavLauncher (Debug)"
-            resValue "string", "app_short_name", "PojavLauncher (Debug)"
-            resValue 'string', 'application_package', 'net.kdt.pojavlaunch.debug'
-            resValue 'string', 'storageProviderAuthorities', 'net.kdt.pojavlaunch.scoped.gamefolder.debug'
+            resValue "string", "app_name", "AzeriLauncher (Debug)"
+            resValue "string", "app_short_name", "AzeriLauncher (Debug)"
+            resValue 'string', 'application_package', 'net.kdt.azerilaunch.debug'
+            resValue 'string', 'storageProviderAuthorities', 'net.kdt.azerilaunch.scoped.gamefolder.debug'
         }
         proguard {
             initWith debug
@@ -166,10 +166,10 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.customRelease
-            resValue "string", "app_name", "PojavLauncher (Minecraft: Java Edition for Android)"
-            resValue "string", "app_short_name", "PojavLauncher"
-            resValue 'string', 'application_package', 'net.kdt.pojavlaunch'
-            resValue 'string', 'storageProviderAuthorities', 'net.kdt.pojavlaunch.scoped.gamefolder'
+            resValue "string", "app_name", "AzeriLauncher (Minecraft: Java Edition for Android)"
+            resValue "string", "app_short_name", "AzeriLauncher"
+            resValue 'string', 'application_package', 'net.kdt.azerilaunch'
+            resValue 'string', 'storageProviderAuthorities', 'net.kdt.azerilaunch.scoped.gamefolder'
         }
         gplay {
             initWith release
@@ -180,10 +180,10 @@ android {
             initWith release
             signingConfig signingConfigs.customDebug // WIP, changeme
             applicationIdSuffix '.pub'
-            resValue "string", "app_name", "PojavLauncher (Nightly)"
-            resValue "string", "app_short_name", "PojavLauncher (Nightly)"
-            resValue 'string', 'application_package', 'net.kdt.pojavlaunch.pub'
-            resValue 'string', 'storageProviderAuthorities', 'net.kdt.pojavlaunch.pub.scoped.gamefolder'
+            resValue "string", "app_name", "AzeriLauncher (Nightly)"
+            resValue "string", "app_short_name", "AzeriLauncher (Nightly)"
+            resValue 'string', 'application_package', 'net.kdt.azerilaunch.pub'
+            resValue 'string', 'storageProviderAuthorities', 'net.kdt.azerilaunch.pub.scoped.gamefolder'
             matchingFallbacks += List.of("release")
         }
     }
@@ -332,7 +332,7 @@ class AssetTaskRegistrar {
     }
 
     def jreRuntimeDependency(int version, String relPath) {
-        def jreUrl = "https://github.com/MojoLauncher/android-openjdk-build-multiarch/releases/download/rolling/jre%d-pojav.zip"
+        def jreUrl = "https://github.com/AzeriLauncher/android-openjdk-build-multiarch/releases/download/rolling/jre%d-pojav.zip"
         onlineZipDependency(String.format(jreUrl, version), "ComponentRuntime$version", relPath)
     }
 }
@@ -377,8 +377,8 @@ dependencies {
     implementation "androidx.constraintlayout:constraintlayout:2.2.1"
 
     implementation 'com.github.duanhong169:checkerboarddrawable:1.0.2'
-    implementation 'com.github.PojavLauncherTeam:portrait-sdp:ed33e89cbc'
-    implementation 'com.github.PojavLauncherTeam:portrait-ssp:6c02fd739b'
+    implementation 'com.github.AzeriLauncherTeam:portrait-sdp:ed33e89cbc'
+    implementation 'com.github.AzeriLauncherTeam:portrait-ssp:6c02fd739b'
     implementation 'com.github.Mathias-Boulay:ExtendedView:1.0.0'
     implementation 'com.github.Mathias-Boulay:android_gamepad_remapper:2.0.3'
     implementation 'com.github.Mathias-Boulay:virtual-joystick-android:1.14'
@@ -388,10 +388,10 @@ dependencies {
 
     implementation 'org.tukaani:xz:1.10'
     // Our version of exp4j can be built from source at
-    // https://github.com/PojavLauncherTeam/exp4j
+    // https://github.com/AzeriLauncherTeam/exp4j
     implementation 'net.sourceforge.htmlcleaner:htmlcleaner:2.29'
 
-    implementation 'com.github.MojoLauncher:alsoft-android-aar:f369161d5f'
+    implementation 'com.github.AzeriLauncher:alsoft-android-aar:f369161d5f'
 
     implementation project(":glfw:jni_bindings")
     implementation project(":sdl:jni_bindings")
